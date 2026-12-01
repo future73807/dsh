@@ -3,7 +3,7 @@
 > **本机实测环境**（2026-09-10，用户 `ygtqy`）
 >
 > - Node **v22.23.1** · npm **10.9.8** · pnpm **10.14.0**
-> - dsh **0.1.5-rc.1**（全局装在 `D:\nvm4w\nodejs`，nvm-windows 软链到 `D:\Program\nvm\v22.23.1`）
+> - dsh **0.2.1-rc.2**（全局装在 `D:\nvm4w\nodejs`，nvm-windows 软链到 `D:\Program\nvm\v22.23.1`）
 > - 数据目录 `C:\Users\ygtqy\.dsh`（未设置 `DSH_HOME`）
 > - 原生模块工具链**已装好**：VS Build Tools 2022 **17.14.40** + Windows SDK **26100**（在 `D:\Windows Kits\10`）+ Python **3.12.9**
 >
@@ -62,13 +62,13 @@ npm view <包名> dist-tags
 npm view <包名> versions
 ```
 
-本机宿主 `0.1.5-rc.1` 对应的正确版本：
+本机宿主 `0.2.1-rc.2` 对应的正确版本：
 
 | 包 | 本机应装版本 | 说明 |
 | --- | --- | --- |
-| `@linxin666/*`（6 个） | **0.3.20** | 0.3.20 声明 `dsh.engines.dsh: >=0.1.5-rc.1`；0.3.19 只声明 `>=0.1.2-rc.1` |
-| `dsh-better-sidebar` | **0.19.0** | peerDeps 指向 `^0.1.5-rc.1`；0.18.1 指向 `^0.1.2-rc.1` |
-| `dshmarket` / `dsh-find-plugin` / `dsh-chrome` | 1.45.1 / 0.3.7 / 0.1.3 | 当前 latest |
+| `dsh-better-sidebar` | **0.33.0** | 声明 `dsh.engines.dsh: >=0.2.2-rc.3 <0.3.0`；本机 0.2.1-rc.2 实测可正常加载 |
+| `@linxin666/dsh-ssh` | **0.4.8** | 声明 `dsh.engines.dsh: >=0.2.1-rc.2`；0.4.9 起要求 `>=0.2.1-rc.3`，故 0.4.8 是本机可装的最高版 |
+| `dsh-chrome` | **0.1.3** | 当前 latest |
 
 ---
 
@@ -99,42 +99,30 @@ dsh web: http://127.0.0.1:3080/?token=xxxxxxxx
 
 ---
 
-## 3. 已验证可用的插件清单（10 个）+ 一键重装
+## 3. 本机安装的插件（3 个）+ 一键重装
 
-> 本清单在 0.1.5-rc.1 上**已实测启动成功**（并用 WebSocket 握手探测验证过 dsh-chrome 桥接）。
+> 本清单在 0.2.1-rc.2 上**已实测安装成功**（`dsh-better-sidebar` / `dsh-chrome` 随 profile 预装，`@linxin666/dsh-ssh` 为本次新装）；并用 WebSocket 握手探测验证过 dsh-chrome 桥接。
 
 ```powershell
 dsh plugin --profile web add -w --save-exact `
-  dshmarket@1.45.1 `
-  dsh-find-plugin@0.3.7 `
-  dsh-better-sidebar@0.19.0 `
-  "@linxin666/dsh-client-ui-preset-center@0.3.20" `
-  "@linxin666/dsh-client-ui-git-graph@0.3.20" `
-  "@linxin666/dsh-client-ui-model-capabilities@0.3.20" `
-  "@linxin666/dsh-client-ui-task-board@0.3.20" `
-  "@linxin666/dsh-remote-web-ui@0.3.20" `
-  "@linxin666/dsh-ssh@0.3.20" `
+  dsh-better-sidebar@0.33.0 `
+  "@linxin666/dsh-ssh@0.4.8" `
   dsh-chrome@0.1.3
 ```
 
 | # | 包 | 版本 | 作用 |
 | --- | --- | --- | --- |
-| 1 | `dshmarket` | 1.45.1 | 可视化插件市场（浏览 / 一键安装 / 更新 / 备份） |
-| 2 | `dsh-find-plugin` | 0.3.7 | 插件搜索（市场配套） |
-| 3 | `dsh-better-sidebar` | 0.19.0 | 右侧面板（资源管理器 / 编辑器 / 终端 / Git） |
-| 4 | `@linxin666/dsh-client-ui-preset-center` | 0.3.20 | Agent 预设面板 |
-| 5 | `@linxin666/dsh-client-ui-git-graph` | 0.3.20 | Git 分支选择器 + 提交图谱 |
-| 6 | `@linxin666/dsh-client-ui-model-capabilities` | 0.3.20 | 自定义模型能力（图片输入 / 推理档位） |
-| 7 | `@linxin666/dsh-client-ui-task-board` | 0.3.20 | 任务看板（含 cron 定时） |
-| 8 | `@linxin666/dsh-remote-web-ui` | 0.3.20 | 移动端 / PC 远程控制 |
-| 9 | `@linxin666/dsh-ssh` | 0.3.20 | SSH 运维面板（终端 / 传输 / 隧道 / 集群） |
-| 10 | `dsh-chrome` | 0.1.3 | Chrome 侧栏 + 浏览器控制（需装扩展，见第 5 节） |
+| 1 | `dsh-better-sidebar` | 0.33.0 | 右侧面板（资源管理器 / 编辑器 / 终端 / Git） |
+| 2 | `@linxin666/dsh-ssh` | 0.4.8 | SSH 运维面板（终端 / 传输 / 隧道 / 集群） |
+| 3 | `dsh-chrome` | 0.1.3 | Chrome 侧栏 + 浏览器控制（需装扩展，见第 5 节） |
+
+> 其余 7 个（`dshmarket` / `dsh-find-plugin` / 5 个 `@linxin666/*` 面板）此前已验证可用，本机按需再装。
 
 **已知不能装（会炸）**：
 
 | 包 | 症状 | 何时能装 |
 | --- | --- | --- |
-| `@nanmicoder/dsh-agent-teams`（含 0.1.16-rc.3） | 启动即崩：`agent-teams: unsupported Harness subagent contract`，**整个宿主起不来** | 等作者发布声明 `dsh.engines.dsh: >=0.1.5-rc.1` 的版本；装前用 `npm view @nanmicoder/dsh-agent-teams dist-tags` 确认 |
+| `@nanmicoder/dsh-agent-teams`（含 0.1.16-rc.3） | 启动即崩：`agent-teams: unsupported Harness subagent contract`，**整个宿主起不来** | 等作者发布声明 `dsh.engines.dsh: >=0.2.1-rc.2` 的版本；装前用 `npm view @nanmicoder/dsh-agent-teams dist-tags` 确认 |
 | `dsh-neu-theme`、`dsh-sky-skin` 等皮肤/主题 | 启动即崩：`does not provide an export named 'settingsNamespace'` | 皮肤类插件直接 import 宿主内部 API，**建议长期不装**，或等其明确声明适配当前宿主版本 |
 
 ---
